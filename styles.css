@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #08080b;
+  color: #f8f6ef;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+.ribbons {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 34% 25%, #2b1c23, transparent 58%), #08080b;
+}
+.ribbons i {
+  position: absolute;
+  width: 160vmax;
+  height: 53vmax;
+  left: -30vmax;
+  top: -33vmax;
+  border-radius: 50%;
+  transform: rotate(26deg);
+  background: linear-gradient(0deg, #0b090e 3%, #b67336 4%, #f8d69b 4.6%, #8e542a 5.2%, #221417 7%, #131016 13%, #09090b 36%);
+  box-shadow: 0 10px 28px #000a;
+}
+.ribbons i:nth-child(2) { top: 0; left: -72vmax; height: 62vmax; opacity: .66; transform: rotate(38deg); }
+.ribbons i:nth-child(3) { top: 11vmax; left: -80vmax; transform: rotate(34deg); filter: saturate(.08); opacity: .7; }
+.card {
+  --accent: #f6d760;
+  --step: calc(clamp(41px, 12vw, 52px) + 9px);
+  width: min(100%, 490px);
+  position: relative;
+  isolation: isolate;
+  padding: 38px clamp(18px, 6vw, 54px) 27px;
+  text-align: center;
+  border-radius: 34px 14px;
+  border: 1px solid #ffffff48;
+  border-top-color: #ffe4ab80;
+  background: linear-gradient(144deg, #ffffff20, #17121bdd 62%, #332124b0);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 #fff2, 0 28px 80px #0009;
+}
+.card[data-state="success"] {
+  --accent: #74efab;
+  background: radial-gradient(ellipse at 50% 10%, #25865268, transparent 73%), #141b19d9;
+  border-color: #74efab68;
+}
+.emblem, .check {
+  width: 43px;
+  height: 43px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 13px;
+  color: var(--accent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.emblem svg { width: 22px; }
+h1 { font-size: clamp(25px, 6vw, 33px); margin: 16px 0 5px; letter-spacing: -.045em; }
+em { font-style: normal; color: var(--accent); }
+#description, .footer { color: #d2cbd1; font-size: 13px; }
+#description { margin: 0; }
+.stage { height: 177px; display: grid; place-items: center; position: relative; }
+.digits { display: flex; gap: 9px; }
+.digits input {
+  width: clamp(41px, 12vw, 52px);
+  height: 52px;
+  border: 1px solid #f6d76060;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #ffffff14, #0f0d13);
+  color: inherit;
+  font: 700 22px system-ui, sans-serif;
+  text-align: center;
+  padding: 0;
+  transition: transform .44s cubic-bezier(.22,.8,.3,1), opacity .25s;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[data-state="checking"] input:nth-child(1) { transform: translate(calc(var(--step) * 1.5), -55px); }
+[data-state="checking"] input:nth-child(2) { transform: translate(calc(var(--step) * .5 - 60px), 0); }
+[data-state="checking"] input:nth-child(3) { transform: translate(calc(var(--step) * -.5), 55px); }
+[data-state="checking"] input:nth-child(4) { transform: translate(calc(60px - var(--step) * 1.5), 0); }
+[data-state="checking"] input { animation: pulse .65s .44s infinite alternate; }
+@keyframes pulse { to { box-shadow: 0 0 19px #f6d76065; border-color: #f6d760; } }
+.check { position: absolute; opacity: 0; transform: scale(.4); transition: opacity .25s, transform .35s; font-size: 29px; pointer-events: none; }
+[data-state="success"] .digits { visibility: hidden; }
+[data-state="success"] .check { opacity: 1; transform: scale(1.2); }
+[data-state="success"] .feedback { color: var(--accent); }
+.feedback { color: #ffb8ae; font-size: 13px; min-height: 1.4em; margin: 0 0 9px; }
+button { font: inherit; cursor: pointer; }
+.verify {
+  width: min(100%, 258px);
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 750;
+  color: #211600;
+  background: linear-gradient(115deg, #fbec8b, #edbf36);
+  box-shadow: 0 0 23px #f6d76035;
+}
+.verify span { margin-left: 6px; }
+.verify:disabled { cursor: default; }
+[data-state="checking"] .verify { opacity: .72; }
+[data-state="success"] .verify { background: linear-gradient(115deg, #95f5ae, #39ce91); box-shadow: 0 0 23px #74efab40; }
+.footer { margin-top: 18px; min-height: 24px; }
+.footer button { color: var(--accent); background: transparent; border: 0; padding: 4px; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

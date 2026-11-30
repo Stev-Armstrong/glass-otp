@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass OTP Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ribbons" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main>
+    <form class="card" data-state="entry">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a6 6 0 0 0-5.5 8.4L3 18v3h4v-3h3v-3l2.6-2.5A6 6 0 1 0 15 3Z"/><circle cx="16" cy="8" r="1"/></svg>
+      </div>
+      <h1 id="heading">Verify <em>OTP</em></h1>
+      <p id="description">Enter the four-digit demo code <strong>5656</strong>.</p>
+      <div class="stage">
+        <div class="digits" role="group" aria-label="Four-digit verification code">
+          <input aria-label="Digit 1" inputmode="numeric" autocomplete="one-time-code" spellcheck="false">
+          <input aria-label="Digit 2" inputmode="numeric" spellcheck="false">
+          <input aria-label="Digit 3" inputmode="numeric" spellcheck="false">
+          <input aria-label="Digit 4" inputmode="numeric" spellcheck="false">
+        </div>
+        <span class="check" aria-hidden="true">✓</span>
+      </div>
+      <p class="feedback" role="status"></p>
+      <button class="verify" type="submit">Verify &amp; Proceed <span aria-hidden="true">→</span></button>
+      <div class="footer">
+        <span class="timer"></span>
+        <button class="resend" type="button" hidden>Resend demo code</button>
+        <button class="reset" type="button" hidden>Try again</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
