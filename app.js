@@ -90,7 +90,7 @@ form.addEventListener('submit', event => {
     feedback.textContent = 'Verification complete.';
     reset.hidden = false;
     reset.focus();
-  }, 1250);
+  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 1900);
 });
 
 function restart(message) {
